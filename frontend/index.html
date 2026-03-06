@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolHub – Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card fade-in">
+    <div class="login-logo">
+      <div class="logo-mark">SchoolHub</div>
+      <p>Sign in to your student portal</p>
+    </div>
+
+    <div class="login-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="email" placeholder="you@school.edu.za" required autofocus>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" id="submitBtn">
+        Sign In
+      </button>
+    </form>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center">
+      Access is granted by your school administrator.
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  // Redirect if already logged in
+  const existingToken = localStorage.getItem('schoolhub_token');
+  const existingUser  = JSON.parse(localStorage.getItem('schoolhub_user') || 'null');
+  if (existingToken && existingUser) {
+    window.location.href = existingUser.role === 'admin' ? 'admin/index.html' : 'dashboard.html';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn   = document.getElementById('submitBtn');
+    const error = document.getElementById('loginError');
+    error.classList.remove('show');
+    btn.textContent = 'Signing in…';
+    btn.disabled = true;
+
+    try {
+      const res = await api.post('/auth/login', {
+        email:    document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      });
+
+      if (!res.user || !res.user.role) {
+        throw new Error('Login succeeded but user information is missing. Please contact support.');
+      }
+
+      localStorage.setItem('schoolhub_token', res.token);
+      localStorage.setItem('schoolhub_user',  JSON.stringify(res.user));
+
+      window.location.href = res.user.role === 'admin' ? 'admin/index.html' : 'dashboard.html';
+    } catch (err) {
+      error.textContent = err.message;
+      error.classList.add('show');
+      btn.textContent = 'Sign In';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

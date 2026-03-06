@@ -1,0 +1,107 @@
+[2026-03-01 01:19:32] local.ERROR: The "--provider" option does not exist. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): The \"--provider\" option does not exist. at C:/projects/School_hub/vendor/symfony/console/Input/ArgvInput.php:226)
+[stacktrace]
+#0 C:/projects/School_hub/vendor/symfony/console/Input/ArgvInput.php(153): Symfony/Component/Console/Input/ArgvInput->addLongOption()
+#1 C:/projects/School_hub/vendor/symfony/console/Input/ArgvInput.php(88): Symfony/Component/Console/Input/ArgvInput->parseLongOption()
+#2 C:/projects/School_hub/vendor/symfony/console/Input/ArgvInput.php(77): Symfony/Component/Console/Input/ArgvInput->parseToken()
+#3 C:/projects/School_hub/vendor/symfony/console/Input/Input.php(53): Symfony/Component/Console/Input/ArgvInput->parse()
+#4 C:/projects/School_hub/vendor/symfony/console/Command/Command.php(295): Symfony/Component/Console/Input/Input->bind()
+#5 C:/projects/School_hub/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run()
+#6 C:/projects/School_hub/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run()
+#7 C:/projects/School_hub/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand()
+#8 C:/projects/School_hub/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun()
+#9 C:/projects/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run()
+#10 C:/projects/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle()
+#11 C:/projects/School_hub/artisan(16): Illuminate/Foundation/Application->handleCommand()
+#12 {main}
+"} 
+[2026-03-01 02:04:38] local.ERROR: SQLSTATE[HY000] [1049] Unknown database 'schoolhub' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: schoolhub, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 1049): SQLSTATE[HY000] [1049] Unknown database 'schoolhub' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: schoolhub, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`) at C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback()
+#1 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(411): Illuminate/Database/Connection->run()
+#2 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(357): Illuminate/Database/Connection->select()
+#3 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(374): Illuminate/Database/Connection->selectOne()
+#4 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(176): Illuminate/Database/Connection->scalar()
+#5 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php(185): Illuminate/Database/Schema/Builder->hasTable()
+#6 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(758): Illuminate/Database/Migrations/DatabaseMigrationRepository->repositoryExists()
+#7 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/StatusCommand.php(55): Illuminate/Database/Migrations/Migrator->repositoryExists()
+#8 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate/Database/Console/Migrations/StatusCommand->{closure:Illuminate/Database/Console/Migrations/StatusCommand::handle():54}()
+#9 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/StatusCommand.php(54): Illuminate/Database/Migrations/Migrator->usingConnection()
+#10 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/Migrations/StatusCommand->handle()
+#11 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():35}()
+#12 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure()
+#13 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod()
+#14 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call()
+#15 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call()
+#16 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute()
+#17 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run()
+#18 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run()
+#19 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand()
+#20 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun()
+#21 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run()
+#22 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle()
+#23 C:/xamppp/htdocs/School_hub/artisan(16): Illuminate/Foundation/Application->handleCommand()
+#24 {main}
+
+[previous exception] [object] (PDOException(code: 1049): SQLSTATE[HY000] [1049] Unknown database 'schoolhub' at C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php:67)
+[stacktrace]
+#0 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(67): PDO::connect()
+#1 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(44): Illuminate/Database/Connectors/Connector->createPdoConnection()
+#2 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate/Database/Connectors/Connector->createConnection()
+#3 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connectors/ConnectionFactory.php(186): Illuminate/Database/Connectors/MySqlConnector->connect()
+#4 [internal function]: Illuminate/Database/Connectors/ConnectionFactory->{closure:Illuminate/Database/Connectors/ConnectionFactory::createPdoResolverWithHosts():181}()
+#5 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1257): call_user_func()
+#6 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1295): Illuminate/Database/Connection->getPdo()
+#7 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(525): Illuminate/Database/Connection->getReadPdo()
+#8 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(420): Illuminate/Database/Connection->getPdoForSelect()
+#9 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate/Database/Connection->{closure:Illuminate/Database/Connection::select():411}()
+#10 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback()
+#11 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(411): Illuminate/Database/Connection->run()
+#12 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(357): Illuminate/Database/Connection->select()
+#13 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Connection.php(374): Illuminate/Database/Connection->selectOne()
+#14 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(176): Illuminate/Database/Connection->scalar()
+#15 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php(185): Illuminate/Database/Schema/Builder->hasTable()
+#16 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(758): Illuminate/Database/Migrations/DatabaseMigrationRepository->repositoryExists()
+#17 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/StatusCommand.php(55): Illuminate/Database/Migrations/Migrator->repositoryExists()
+#18 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(671): Illuminate/Database/Console/Migrations/StatusCommand->{closure:Illuminate/Database/Console/Migrations/StatusCommand::handle():54}()
+#19 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/StatusCommand.php(54): Illuminate/Database/Migrations/Migrator->usingConnection()
+#20 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/Migrations/StatusCommand->handle()
+#21 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():35}()
+#22 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure()
+#23 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod()
+#24 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call()
+#25 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call()
+#26 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute()
+#27 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run()
+#28 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run()
+#29 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand()
+#30 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun()
+#31 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run()
+#32 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle()
+#33 C:/xamppp/htdocs/School_hub/artisan(16): Illuminate/Foundation/Application->handleCommand()
+#34 {main}
+"} 
+[2026-03-01 02:04:52] local.ERROR: Command "db:create" is not defined.
+
+Did you mean one of these?
+    db
+    db:monitor
+    db:seed
+    db:show
+    db:table
+    db:wipe {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"db:create\" is not defined.
+
+Did you mean one of these?
+    db
+    db:monitor
+    db:seed
+    db:show
+    db:table
+    db:wipe at C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find()
+#1 C:/xamppp/htdocs/School_hub/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun()
+#2 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run()
+#3 C:/xamppp/htdocs/School_hub/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle()
+#4 C:/xamppp/htdocs/School_hub/artisan(16): Illuminate/Foundation/Application->handleCommand()
+#5 {main}
+"} 

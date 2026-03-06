@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolHub – Wallet</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main fade-in">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">My <span>Wallet</span></div>
+        <div class="page-subtitle">Track your earnings, expenses and payouts</div>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('payoutModal')">+ Request Payout</button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-label">Available Balance</div>
+      <div class="wallet-balance" id="walletBalance">Loading…</div>
+      <div class="wallet-meta" id="walletMeta">—</div>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:24px">
+      <div class="stat-card green"><div class="stat-icon">📥</div><div class="stat-value" id="wEarned">—</div><div class="stat-label">Total Earned</div></div>
+      <div class="stat-card red"><div class="stat-icon">📤</div><div class="stat-value" id="wSpent">—</div><div class="stat-label">Total Spent</div></div>
+      <div class="stat-card orange"><div class="stat-icon">⏳</div><div class="stat-value" id="wPending">—</div><div class="stat-label">Pending Payout</div></div>
+      <div class="stat-card purple"><div class="stat-icon">🧾</div><div class="stat-value" id="wTxCount">—</div><div class="stat-label">Transactions</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Transaction History</div>
+        <div style="display:flex;gap:8px">
+          <select class="form-input" style="width:auto;padding:6px 12px;font-size:12px" id="txFilter" onchange="filterTransactions()">
+            <option value="">All</option>
+            <option value="credit">Credits</option>
+            <option value="debit">Debits</option>
+          </select>
+        </div>
+      </div>
+      <div id="txList">
+        <div class="empty-state"><div class="empty-icon">💳</div><p>Loading transactions…</p></div>
+      </div>
+      <div class="pagination" id="txPagination"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Payout Modal -->
+<div class="modal-overlay" id="payoutModal">
+  <div class="modal">
+    <div class="modal-title">Request Payout</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px">
+      Funds will be sent to your M-Pesa number via B2C transfer.
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount (R)</label>
+      <input type="number" class="form-input" id="payoutAmount" placeholder="e.g. 200" min="10" step="1">
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">Available: <span id="availBal">—</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">M-Pesa Phone Number</label>
+      <input type="tel" class="form-input" id="payoutPhone" placeholder="07XXXXXXXX">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('payoutModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitPayout()">Request Payout</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/wallet.js"></script>
+</body>
+</html>

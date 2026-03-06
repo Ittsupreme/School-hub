@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolHub – Admin Dashboard</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main fade-in">
+
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2 id="adminWelcome">Good day, Admin!</h2>
+        <p id="adminSub">School analytics overview</p>
+      </div>
+      <div style="font-size:40px">🏫</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" id="aStudents">—</div>
+        <div class="stat-label">Total Students</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="aRevenue">—</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🧾</div>
+        <div class="stat-value" id="aOrders">—</div>
+        <div class="stat-label">Completed Orders</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value" id="aTopSeller">—</div>
+        <div class="stat-label">Top Seller</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Top Sellers</div>
+          <a href="students.html" style="font-size:12px;color:var(--accent);text-decoration:none">View all →</a>
+        </div>
+        <table class="table">
+          <thead>
+            <tr><th>#</th><th>Student</th><th>Level</th><th>Sales</th><th>Rating</th></tr>
+          </thead>
+          <tbody id="topSellersTable">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Orders</div>
+        </div>
+        <div id="recentOrders">
+          <div class="empty-state"><div class="empty-icon">🧾</div><p>Loading orders…</p></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/admin.js"></script>
+<script>initAdminDashboard();</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolHub – Profile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main fade-in">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">My <span>Profile</span></div>
+        <div class="page-subtitle">Registered and verified by your school</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card" id="profileCard">
+        <div class="empty-state"><div class="empty-icon">👤</div><p>Loading profile…</p></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:4px">Progress to <span style="color:var(--accent2)">Gold Seller 🥇</span></div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:20px">Complete these milestones to level up</div>
+
+        <div style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+            <span id="salesLabel">Sales (— / 50)</span>
+            <span style="color:var(--accent)" id="salesPct">—%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="salesBar" style="width:0%"></div></div>
+        </div>
+
+        <div style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+            <span id="ratingLabel">Rating (— / 5.0)</span>
+            <span style="color:var(--accent3)" id="ratingPct">—%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="ratingBar" style="width:0%;background:var(--accent3)"></div></div>
+        </div>
+
+        <div style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+            <span id="eventsLabel">Events (— / 5)</span>
+            <span style="color:var(--accent2)" id="eventsPct">—%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="eventsBar" style="width:0%;background:var(--accent2)"></div></div>
+        </div>
+
+        <div id="progressTip" style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.15);border-radius:10px;padding:14px;margin-top:8px">
+          <div style="font-size:13px;font-weight:600">🎯 Loading your progress…</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

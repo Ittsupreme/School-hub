@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolHub – Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main fade-in">
+
+    <div id="welcomeBanner" class="welcome-banner">
+      <div class="welcome-text">
+        <h2 id="welcomeMsg">Good day!</h2>
+        <p id="welcomeSub">Loading your dashboard…</p>
+      </div>
+      <div style="font-size:40px">🎒</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="statBalance">—</div>
+        <div class="stat-label">Wallet Balance</div>
+        <div class="stat-change up" id="statEarned">—</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">📦</div>
+        <div class="stat-value" id="statProducts">—</div>
+        <div class="stat-label">Active Listings</div>
+        <div class="stat-change up" id="statSold">—</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="statEvents">—</div>
+        <div class="stat-label">Upcoming Events</div>
+        <div class="stat-change" id="statNextEvent">—</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value" id="statRating">—</div>
+        <div class="stat-label">Seller Rating</div>
+        <div class="stat-change up" id="statLevel">—</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Sales</div>
+          <span style="font-size:12px;color:var(--muted)">Credits only</span>
+        </div>
+        <div class="mini-chart" id="miniChart">
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20%"></div><div class="bar-label">—</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)">
+          <span id="weekTotal">Calculating…</span>
+          <a href="wallet.html" style="color:var(--accent);text-decoration:none">View all →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Upcoming Events</div>
+          <a href="calendar.html" class="btn btn-secondary" style="font-size:11px;padding:6px 12px">View All</a>
+        </div>
+        <div id="upcomingEvents">
+          <div class="empty-state"><div class="empty-icon">📅</div><p>Loading events…</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Recent Transactions</div>
+        <a href="wallet.html" style="font-size:12px;color:var(--accent);text-decoration:none">View all</a>
+      </div>
+      <div id="recentTx">
+        <div class="empty-state"><div class="empty-icon">💳</div><p>Loading transactions…</p></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
